@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Student Profile | SMS{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="kicker">Student</p>
+    <h1>Profile</h1>
+    {% if student %}
+      <p class="lead">{{ student["full_name"] }} ({{ student["student_uid"] }})</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="container section">
+  {% if not student %}
+    <div class="card">Student not found.</div>
+  {% else %}
+    <div class="cards">
+      <article class="card fade-up">
+        <h3>Details</h3>
+        <p><strong>ID:</strong> {{ student["student_uid"] }}</p>
+        <p><strong>Roll No:</strong> {{ student["roll_no"] or "-" }}</p>
+        <p><strong>Status:</strong> {{ student["status"] }}</p>
+        <p><strong>Enrollment:</strong> {{ student["enrollment_date"] }}</p>
+        <p><strong>Result:</strong> {{ student["result_status"] or "-" }}</p>
+        <p><strong>Grade:</strong> {{ student["overall_grade"] or "-" }}</p>
+      </article>
+      <article class="card fade-up">
+        <h3>Class</h3>
+        <p><strong>Class:</strong> {{ student["class_name"] }} {{ student["class_section"] }}</p>
+        <p><strong>Gender:</strong> {{ student["gender"] or "-" }}</p>
+        <p><strong>DOB:</strong> {{ student["dob"] or "-" }}</p>
+        <p><strong>Blood Group:</strong> {{ student["blood_group"] or "-" }}</p>
+      </article>
+      <article class="card fade-up">
+        <h3>Contact</h3>
+        <p><strong>Email:</strong> {{ student["email"] or "-" }}</p>
+        <p><strong>Phone:</strong> {{ student["phone"] or "-" }}</p>
+        <p><strong>Address:</strong> {{ student["address"] or "-" }}</p>
+        <p><strong>Guardian:</strong> {{ student["guardian_name"] or "-" }}</p>
+        <p><strong>Guardian Phone:</strong> {{ student["guardian_phone"] or "-" }}</p>
+      </article>
+    </div>
+
+    {% if session.get('role') in ['admin','teacher'] %}
+      <div style="margin-top: 1rem;">
+        <a class="btn btn-primary" href="{{ url_for('report_card', student_id=student['id']) }}">View Report Card</a>
+      </div>
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

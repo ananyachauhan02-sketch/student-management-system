@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Fee Plans | SMS{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="kicker">Fees</p>
+    <h1>Fee plans</h1>
+  </div>
+</section>
+
+<section class="container section">
+  <form class="card fade-up" method="post" action="{{ url_for('fee_plans') }}">
+    <div class="grid-3">
+      <div>
+        <label for="class_id">Class</label>
+        <select id="class_id" name="class_id" required>
+          <option value="">Select class</option>
+          {% for c in classes %}
+            <option value="{{ c['id'] }}">{{ c["name"] }} {{ c["section"] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="title">Title</label>
+        <input id="title" name="title" placeholder="Tuition" required />
+      </div>
+      <div>
+        <label for="amount">Amount</label>
+        <input id="amount" name="amount" type="number" step="0.01" required />
+      </div>
+    </div>
+    <div style="margin-top: .8rem;">
+      <button class="btn btn-primary" type="submit">Create</button>
+    </div>
+  </form>
+
+  <div class="card fade-up table-card" style="margin-top: 1rem;">
+    <div class="table-wrap">
+      <table class="messages-table">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Title</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in plans %}
+            <tr>
+              <td>{{ p["class_name"] }} {{ p["class_section"] }}</td>
+              <td>{{ p["title"] }}</td>
+              <td>{{ p["amount"] }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="3">No plans yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Attendance | SMS{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="kicker">Attendance</p>
+    <h1>Daily attendance marking</h1>
+    <p class="lead">Mark present/absent and download reports.</p>
+  </div>
+</section>
+
+<section class="container section">
+  <form class="card fade-up filters" method="get" action="{{ url_for('attendance_mark') }}">
+    <div class="grid-2">
+      <div>
+        <label for="class_id">Class</label>
+        <select id="class_id" name="class_id" required>
+          <option value="">Select class</option>
+          {% for c in classes %}
+            <option value="{{ c['id'] }}" {% if selected_class_id == (c['id'] ~ '') %}selected{% endif %}>{{ c["name"] }} {{ c["section"] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="date">Date</label>
+        <input id="date" name="date" type="date" value="{{ date }}" required />
+      </div>
+    </div>
+    <div style="margin-top: .8rem;">
+      <button class="btn btn-primary" type="submit">Load Students</button>
+    </div>
+  </form>
+
+  {% if selected_class_id and students %}
+    <form class="card fade-up" method="post" action="{{ url_for('attendance_mark') }}" style="margin-top: 1rem;">
+      <input type="hidden" name="class_id" value="{{ selected_class_id }}" />
+      <input type="hidden" name="date" value="{{ date }}" />
+
+      <div class="table-wrap">
+        <table class="messages-table">
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Name</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in students %}
+              <tr>
+                <td>{{ s["student_uid"] }}</td>
+                <td>{{ s["full_name"] }}</td>
+                <td>
+                  {% set val = existing.get(s["id"], "present") %}
+                  <select name="att_{{ s['id'] }}">
+                    <option value="present" {% if val == "present" %}selected{% endif %}>Present</option>
+                    <option value="absent" {% if val == "absent" %}selected{% endif %}>Absent</option>
+                  </select>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top: .8rem;">
+        <button class="btn btn-primary" type="submit">Save Attendance</button>
+      </div>
+    </form>
+
+    <div class="card fade-up" style="margin-top: 1rem;">
+      <h3>Download report (CSV)</h3>
+      <form class="grid-3" method="get" action="{{ url_for('attendance_report_csv') }}">
+        <input type="hidden" name="class_id" value="{{ selected_class_id }}" />
+        <div>
+          <label for="start">Start</label>
+          <input id="start" name="start" type="date" required />
+        </div>
+        <div>
+          <label for="end">End</label>
+          <input id="end" name="end" type="date" required />
+        </div>
+        <div style="display:flex;align-items:end;">
+          <button class="btn btn-outline" type="submit">Download CSV</button>
+        </div>
+      </form>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

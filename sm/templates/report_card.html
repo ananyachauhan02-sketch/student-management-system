@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Report Card | SMS{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="kicker">Report Card</p>
+    <h1>{{ student["full_name"] }} ({{ student["student_uid"] }})</h1>
+    <p class="lead">Class {{ student["class_name"] }} {{ student["class_section"] }}</p>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="cards">
+    <article class="card fade-up">
+      <h3>Overall</h3>
+      <p><strong>Total:</strong> {{ '%.2f'|format(total_marks) }} / {{ '%.2f'|format(total_max) }}</p>
+      <p><strong>Percent:</strong> {{ '%.2f'|format(pct) }}%</p>
+      <p><strong>Grade:</strong> {{ grade }}</p>
+    </article>
+  </div>
+
+  <div class="card fade-up table-card" style="margin-top: 1rem;">
+    <div class="table-wrap">
+      <table class="messages-table">
+        <thead>
+          <tr>
+            <th>Exam</th>
+            <th>Date</th>
+            <th>Subject</th>
+            <th>Marks</th>
+            <th>Max</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+            <tr>
+              <td>{{ r["exam_name"] }}</td>
+              <td>{{ r["date"] }}</td>
+              <td>{{ r["subject"] }}</td>
+              <td>{{ r["marks"] }}</td>
+              <td>{{ r["max_marks"] }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="5">No marks yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

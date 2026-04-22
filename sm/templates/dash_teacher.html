@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Teacher Dashboard | SMS{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="kicker">Teacher</p>
+    <h1>Dashboard</h1>
+    <p class="lead">Mark attendance, upload marks, and view class reports.</p>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="card fade-up" style="margin-bottom: 1rem;">
+    <h3>Assigned classes</h3>
+    <ul class="list">
+      {% for c in assigned_classes %}
+        <li>{{ c["name"] }} {{ c["section"] }}</li>
+      {% else %}
+        <li>No classes assigned.</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="card fade-up">
+    <h3>Announcements</h3>
+    <ul class="list">
+      {% for a in announcements %}
+        <li><strong>{{ a["title"] }}</strong><br/>{{ a["body"] }}</li>
+      {% else %}
+        <li>No announcements.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

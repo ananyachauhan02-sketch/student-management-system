@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login | BrightSite{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="kicker">Admin Access</p>
+    <h1>Login to manage contact submissions.</h1>
+  </div>
+</section>
+
+<section class="container section">
+  <form class="card admin-form fade-up" method="post" action="{{ url_for('admin_login') }}">
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" required />
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" required />
+
+    <button type="submit" class="btn btn-primary">Login</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Pending Fees | SMS{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="kicker">Fees</p>
+    <h1>Pending dues</h1>
+    <p class="lead">Students with remaining balance.</p>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="card fade-up table-card">
+    <div class="table-wrap">
+      <table class="messages-table">
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Fee</th>
+            <th>Total</th>
+            <th>Paid</th>
+            <th>Pending</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+            <tr>
+              <td>{{ r["student_uid"] }} — {{ r["full_name"] }}</td>
+              <td>{{ r["title"] }}</td>
+              <td>{{ r["amount"] }}</td>
+              <td>{{ r["paid"] }}</td>
+              <td>{{ (r["amount"] - r["paid"])|round(2) }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="5">No pending dues.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

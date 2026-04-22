@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | SMS{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="kicker">Admin</p>
+    <h1>Dashboard</h1>
+    <p class="lead">Manage students, attendance, results, fees, and announcements.</p>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="cards">
+    <article class="card fade-up">
+      <h3>Students</h3>
+      <p>Total: {{ stats.students }}</p>
+    </article>
+    <article class="card fade-up">
+      <h3>Classes</h3>
+      <p>Total: {{ stats.classes }}</p>
+    </article>
+    <article class="card fade-up">
+      <h3>Announcements</h3>
+      <p>Total: {{ stats.announcements }}</p>
+    </article>
+  </div>
+
+  <div class="card fade-up" style="margin-top: 1rem;">
+    <h3>Latest announcements</h3>
+    <ul class="list">
+      {% for a in announcements %}
+        <li><strong>{{ a["title"] }}</strong> <span class="muted">({{ a["audience"] }})</span><br/>{{ a["body"] }}</li>
+      {% else %}
+        <li>No announcements yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

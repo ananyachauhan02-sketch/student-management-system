@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Results | SMS{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="kicker">Results</p>
+    <h1>Exam & grade management</h1>
+    <p class="lead">Create exams and enter marks.</p>
+  </div>
+</section>
+
+<section class="container section">
+  <form class="card fade-up" method="post" action="{{ url_for('exams') }}">
+    <div class="grid-3">
+      <div>
+        <label for="name">Exam name</label>
+        <input id="name" name="name" placeholder="Mid Term" required />
+      </div>
+      <div>
+        <label for="class_id">Class</label>
+        <select id="class_id" name="class_id" required>
+          <option value="">Select class</option>
+          {% for c in classes %}
+            <option value="{{ c['id'] }}">{{ c["name"] }} {{ c["section"] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="date">Date</label>
+        <input id="date" name="date" type="date" required />
+      </div>
+    </div>
+    <div style="margin-top:.8rem;">
+      <button class="btn btn-primary" type="submit">Create Exam</button>
+    </div>
+  </form>
+
+  <div class="card fade-up table-card" style="margin-top: 1rem;">
+    <div class="table-wrap">
+      <table class="messages-table">
+        <thead>
+          <tr>
+            <th>Exam</th>
+            <th>Class</th>
+            <th>Date</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for e in exams %}
+            <tr>
+              <td>{{ e["name"] }}</td>
+              <td>{{ e["class_name"] }} {{ e["class_section"] }}</td>
+              <td>{{ e["date"] }}</td>
+              <td><a class="btn btn-outline btn-sm" href="{{ url_for('exam_marks', exam_id=e['id']) }}">Enter Marks</a></td>
+            </tr>
+          {% else %}
+            <tr><td colspan="4">No exams yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Announcements | SMS{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="kicker">Notifications</p>
+    <h1>Announcements</h1>
+    <p class="lead">Create announcements and show alerts on dashboards.</p>
+  </div>
+</section>
+
+<section class="container section">
+  <form class="card fade-up" method="post" action="{{ url_for('announcements') }}">
+    <div class="grid-3">
+      <div>
+        <label for="title">Title</label>
+        <input id="title" name="title" required />
+      </div>
+      <div>
+        <label for="audience">Audience</label>
+        <select id="audience" name="audience">
+          <option value="all">All</option>
+          <option value="teachers">Teachers</option>
+          <option value="students">Students</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:end;gap:.6rem;">
+        <label class="check">
+          <input type="checkbox" name="send_email" />
+          Send email (demo)
+        </label>
+        <button class="btn btn-primary" type="submit">Create</button>
+      </div>
+    </div>
+    <div style="margin-top:.6rem;">
+      <label for="body">Body</label>
+      <textarea id="body" name="body" rows="4" required></textarea>
+    </div>
+  </form>
+
+  <div class="card fade-up" style="margin-top: 1rem;">
+    <h3>History</h3>
+    <ul class="list">
+      {% for a in items %}
+        <li>
+          <strong>{{ a["title"] }}</strong> <span class="muted">({{ a["audience"] }}, {{ a["created_at"] }})</span>
+          <br/>{{ a["body"] }}
+        </li>
+      {% else %}
+        <li>No announcements.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

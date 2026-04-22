@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}BrightSite{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="{{ url_for('home') }}">BrightSite</a>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          ☰
+        </button>
+        <nav id="site-nav" class="site-nav">
+          <a class="{{ 'active' if request.endpoint == 'home' else '' }}" href="{{ url_for('home') }}">Home</a>
+          <a class="{{ 'active' if request.endpoint == 'about' else '' }}" href="{{ url_for('about') }}">About</a>
+          <a class="{{ 'active' if request.endpoint == 'services' else '' }}" href="{{ url_for('services') }}">Services</a>
+          <a class="{{ 'active' if request.endpoint == 'contact' else '' }}" href="{{ url_for('contact') }}">Contact</a>
+          {% if session.get('user_id') %}
+            <a class="{{ 'active' if request.endpoint in ['dashboard','admin_dashboard','teacher_dashboard','student_dashboard'] else '' }}" href="{{ url_for('dashboard') }}">Dashboard</a>
+            {% if session.get('role') == 'admin' %}
+              <a class="{{ 'active' if request.endpoint in ['students_list','student_view'] else '' }}" href="{{ url_for('students_list') }}">Students</a>
+              <a class="{{ 'active' if request.endpoint in ['attendance_mark'] else '' }}" href="{{ url_for('attendance_mark') }}">Attendance</a>
+              <a class="{{ 'active' if request.endpoint in ['exams','exam_marks'] else '' }}" href="{{ url_for('exams') }}">Results</a>
+              <a class="{{ 'active' if request.endpoint in ['fee_plans','fee_payments','fee_pending','fee_receipt'] else '' }}" href="{{ url_for('fee_payments') }}">Fees</a>
+              <a class="{{ 'active' if request.endpoint == 'announcements' else '' }}" href="{{ url_for('announcements') }}">Announcements</a>
+              <a class="{{ 'active' if request.endpoint == 'admin_messages' else '' }}" href="{{ url_for('admin_messages') }}">Contact Inbox</a>
+            {% elif session.get('role') == 'teacher' %}
+              <a class="{{ 'active' if request.endpoint in ['students_list','student_view'] else '' }}" href="{{ url_for('students_list') }}">Students</a>
+              <a class="{{ 'active' if request.endpoint in ['attendance_mark','attendance_report_csv'] else '' }}" href="{{ url_for('attendance_mark') }}">Attendance</a>
+              <a class="{{ 'active' if request.endpoint in ['exams','exam_marks'] else '' }}" href="{{ url_for('exams') }}">Results</a>
+            {% elif session.get('role') == 'student' %}
+              <a class="{{ 'active' if request.endpoint == 'my_profile' else '' }}" href="{{ url_for('my_profile') }}">My Profile</a>
+            {% endif %}
+            <a href="{{ url_for('logout') }}">Logout</a>
+          {% else %}
+            <a class="{{ 'active' if request.endpoint == 'login' else '' }}" href="{{ url_for('login') }}">Login</a>
+          {% endif %}
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <main>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <section class="container flash-wrap">
+            {% for category, message in messages %}
+              <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          </section>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; 2026 BrightSite. Crafted with Flask.</p>
+      </div>
+    </footer>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

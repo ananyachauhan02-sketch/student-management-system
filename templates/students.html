@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Students | SMS{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="kicker">Students</p>
+    <h1>Search & filter</h1>
+    <p class="lead">Find students by name, ID, class, or status.</p>
+  </div>
+</section>
+
+<section class="container section">
+  <form id="student-filters" class="card fade-up filters">
+    <div class="grid-3">
+      <div>
+        <label for="q">Search</label>
+        <input id="q" name="q" value="{{ q }}" placeholder="Name or Student ID" />
+      </div>
+      <div>
+        <label for="class_id">Class</label>
+        <select id="class_id" name="class_id">
+          <option value="">All</option>
+          {% for c in classes %}
+            <option value="{{ c['id'] }}" {% if class_id == (c['id'] ~ '') %}selected{% endif %}>{{ c["name"] }} {{ c["section"] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          <option value="">All</option>
+          <option value="active" {% if status == "active" %}selected{% endif %}>Active</option>
+          <option value="inactive" {% if status == "inactive" %}selected{% endif %}>Inactive</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top: .8rem;">
+      <button class="btn btn-primary" type="submit">Apply</button>
+      <button class="btn btn-outline" id="reset-btn" type="button">Reset</button>
+    </div>
+  </form>
+
+  <div class="card fade-up table-card" style="margin-top: 1rem;">
+    <div class="table-wrap">
+      <table class="messages-table">
+        <thead>
+          <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Class</th>
+            <th>Roll No</th>
+            <th>Result</th>
+            <th>Grade</th>
+            <th>Status</th>
+            <th>Enrollment</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="students-tbody">
+          <tr><td colspan="9">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/students.js') }}"></script>
+{% endblock %}

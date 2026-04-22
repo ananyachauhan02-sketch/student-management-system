@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Login | SMS{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="kicker">Student Management</p>
+    <h1>Role-based login</h1>
+    <p class="lead">Login as Admin / Teacher / Student.</p>
+  </div>
+</section>
+
+<section class="container section">
+  <form class="card admin-form fade-up" method="post" action="{{ url_for('login') }}">
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" required />
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" required />
+
+    <button type="submit" class="btn btn-primary">Login</button>
+
+    <div class="hint">
+      <p><strong>Demo accounts</strong></p>
+      <p>Admin: <code>admin</code> / <code>admin123</code></p>
+      <p>Teacher: <code>teacher</code> / <code>teacher123</code></p>
+      <p>Student: <code>student</code> / <code>student123</code></p>
+    </div>
+  </form>
+</section>
+{% endblock %}

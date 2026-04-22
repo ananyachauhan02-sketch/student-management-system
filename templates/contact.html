@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Contact | BrightSite{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="kicker">Contact</p>
+    <h1>Let's build something great together.</h1>
+    <p class="lead">
+      Share your project idea and we will help shape it into a polished website.
+    </p>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="contact-grid">
+    <article class="card fade-up">
+      <h3>Get in touch</h3>
+      <p>Email: hello@brightsite.dev</p>
+      <p>Phone: +91 98765 43210</p>
+      <p>Hours: Mon - Sat, 10 AM - 7 PM</p>
+    </article>
+
+    <form class="card contact-form fade-up" method="post" action="{{ url_for('contact') }}">
+      <div class="hp-field" aria-hidden="true">
+        <label for="website">Website</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" placeholder="Your name" value="{{ form_data.get('name', '') if form_data else '' }}" required />
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" value="{{ form_data.get('email', '') if form_data else '' }}" required />
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="5" placeholder="Tell us about your project" required>{{ form_data.get('message', '') if form_data else '' }}</textarea>
+
+      <button type="submit" class="btn btn-primary">Send Message</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

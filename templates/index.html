@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Home | BrightSite{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="fade-up">
+      <p class="kicker">Creative Digital Studio</p>
+      <h1>Designs that feel modern and perform beautifully.</h1>
+      <p class="lead">
+        We build fast, elegant websites that help brands grow online with confidence.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="{{ url_for('services') }}">Explore Services</a>
+        <a class="btn btn-outline" href="{{ url_for('contact') }}">Let's Talk</a>
+      </div>
+    </div>
+    <div class="hero-card fade-up">
+      <h3>Why choose us?</h3>
+      <ul>
+        <li>Mobile-first responsive design</li>
+        <li>Fast load times and clean code</li>
+        <li>Conversion-focused layout strategy</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <h2>Featured Highlights</h2>
+  <div class="cards">
+    <article class="card fade-up">
+      <h3>✨ Modern UI</h3>
+      <p>Minimal, professional interface tailored for better user experience.</p>
+    </article>
+    <article class="card fade-up">
+      <h3>🧩 Clean Development</h3>
+      <p>Structured Flask templates that are easy to maintain and scale.</p>
+    </article>
+    <article class="card fade-up">
+      <h3>⚡ Performance First</h3>
+      <p>Optimized pages to keep your visitors engaged from first click.</p>
+    </article>
+  </div>
+</section>
+{% endblock %}

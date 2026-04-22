@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Messages | BrightSite{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="kicker">Admin Dashboard</p>
+    <h1>Contact messages</h1>
+    <p class="lead">All form submissions are stored in SQLite.</p>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="card fade-up table-card">
+    <div class="table-wrap">
+      <table class="messages-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Message</th>
+            <th>Submitted (UTC)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in messages %}
+            <tr>
+              <td>{{ row["id"] }}</td>
+              <td>{{ row["name"] }}</td>
+              <td>{{ row["email"] }}</td>
+              <td>{{ row["message"] }}</td>
+              <td>{{ row["created_at"] }}</td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="5">No messages yet.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

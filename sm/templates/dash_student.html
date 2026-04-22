@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard | SMS{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="kicker">Student</p>
+    <h1>Dashboard</h1>
+    {% if student %}
+      <p class="lead">{{ student["full_name"] }} — Class {{ student["class_name"] }} {{ student["class_section"] }}</p>
+    {% else %}
+      <p class="lead">Welcome</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="container section">
+  <div class="card fade-up">
+    <h3>Announcements</h3>
+    <ul class="list">
+      {% for a in announcements %}
+        <li><strong>{{ a["title"] }}</strong><br/>{{ a["body"] }}</li>
+      {% else %}
+        <li>No announcements.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

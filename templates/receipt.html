@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Receipt | SMS{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="kicker">Receipt</p>
+    <h1>{{ p["receipt_no"] }}</h1>
+    <p class="lead">Print-friendly fee receipt.</p>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="card fade-up receipt">
+    <div class="receipt-row">
+      <div>
+        <h3>Student</h3>
+        <p>{{ p["student_uid"] }} — {{ p["full_name"] }}</p>
+      </div>
+      <div>
+        <h3>Fee</h3>
+        <p>{{ p["fee_title"] }}</p>
+      </div>
+    </div>
+    <div class="receipt-row">
+      <div>
+        <h3>Amount paid</h3>
+        <p><strong>{{ p["amount_paid"] }}</strong></p>
+      </div>
+      <div>
+        <h3>Paid on</h3>
+        <p>{{ p["paid_on"] }}</p>
+      </div>
+    </div>
+    <div style="margin-top: .8rem;">
+      <button class="btn btn-outline" type="button" onclick="window.print()">Print</button>
+      <a class="btn btn-primary" href="{{ url_for('fee_payments') }}">Back</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
